@@ -1,0 +1,28 @@
+import { Link } from "react-router-dom";
+
+// Menerima props untuk mengontrol visibilitas sidebar
+export default function Sidebar({ sidebarOpen }) {
+  return (
+    <div
+      className={`${
+        sidebarOpen ? "block" : "hidden"
+      } md:block w-64 bg-white shadow-md transition-transform duration-300`}
+    >
+      <div className="p-4 font-bold text-xl border-b">My Admin</div>
+      <nav className="flex flex-col p-4 space-y-2">
+        <Link 
+          to="/admin/dashboard" 
+          className="hover:bg-gray-100 p-2 rounded transition-colors"
+        >
+          Dashboard
+        </Link>
+        <Link 
+          to="/admin/about" 
+          className="hover:bg-gray-100 p-2 rounded transition-colors"
+        >
+          About
+        </Link>
+      </nav>
+    </div>
+  );
+}
